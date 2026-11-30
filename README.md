@@ -1,5 +1,7 @@
 # 🏋️ Gym Membership Application
 
+![Demo](docs/demo.gif)
+
 A complete, fully functional full-stack **MERN** web application for managing gym membership packages. Users can browse and search membership plans, register/login, and apply for memberships. Admins can manage memberships, users, and applications and view live dashboard statistics — all persisted in **MongoDB**.
 
 This is a real working application: every page talks to the Express REST API and every operation is stored in MongoDB. Refresh the browser and the data remains. Add a membership in the admin dashboard and it appears in MongoDB Compass.
