@@ -263,14 +263,14 @@ npm run seed:memberships     # or: npm run seed
 
 ---
 
-## 🔑 Default Admin Credentials
+## 🔑 Admin login
 
 ```
 Email:    admin@gym.com
-Password: Admin@123
+Password: the ADMIN_PASSWORD you set in server/.env (12 characters or more)
 ```
 
-> Change this in a real deployment by updating the admin's password from the profile screen.
+> Set `ADMIN_PASSWORD` before running `npm run seed:admin`. If you made the admin with an older version, change its password from the profile screen, because the old one is public.
 
 ---
 
