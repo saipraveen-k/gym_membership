@@ -38,7 +38,7 @@ const run = async () => {
 
   // Admin login
   const adminLogin = await req('POST', '/auth/login', {
-    body: { email: 'admin@gym.com', password: 'Admin@123' },
+    body: { email: 'admin@gym.com', password: process.env.ADMIN_PASSWORD },
   });
   const adminToken = adminLogin.body?.data?.token;
   check('admin logged in', adminLogin.status === 200 && !!adminToken);

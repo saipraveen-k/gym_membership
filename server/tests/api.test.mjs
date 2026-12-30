@@ -284,7 +284,7 @@ const run = async () => {
   let adminToken;
   {
     const r = await req('POST', '/auth/login', {
-      body: { email: 'admin@gym.com', password: 'Admin@123' },
+      body: { email: 'admin@gym.com', password: process.env.ADMIN_PASSWORD },
     });
     adminToken = r.body?.data?.token;
     check('admin seed login works', r.status === 200 && r.body?.data?.user?.role === 'admin');

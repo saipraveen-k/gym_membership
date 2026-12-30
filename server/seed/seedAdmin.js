@@ -7,11 +7,16 @@ const ADMIN = {
   name: 'Gym Administrator',
   email: 'admin@gym.com',
   phone: '9876543210',
-  password: 'Admin@123',
+  password: process.env.ADMIN_PASSWORD,
   role: 'admin',
 };
 
 const seedAdmin = async () => {
+  if (!ADMIN.password || ADMIN.password.length < 12) {
+    console.error('Set ADMIN_PASSWORD in server/.env to 12 characters or more.');
+    process.exit(1);
+  }
+
   try {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('MongoDB connected successfully');
@@ -31,7 +36,6 @@ const seedAdmin = async () => {
       await User.create(ADMIN);
       console.log('Admin account created successfully.');
       console.log(`  Email:    ${ADMIN.email}`);
-      console.log(`  Password: ${ADMIN.password}`);
       console.log(`  Role:     admin`);
     }
 
